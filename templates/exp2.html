@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Experiment 2 – Quantifiers</h2>
+<p class="subtitle">Universal (∀) and Existential (∃) reasoning over library members and books.</p>
+
+<div class="card">
+  <div class="section-title">∀ Universal – Members with NO overdue books (Good Standing)</div>
+  {% for m in good %}<span class="tag">{{ m }}</span>{% endfor %}
+  {% if not good %}<span class="badge badge-red">None</span>{% endif %}
+</div>
+
+<div class="card">
+  <div class="section-title">∃ Existential – Is there any overdue book in the library?</div>
+  <span class="badge {% if any_od %}badge-red{% else %}badge-green{% endif %}">
+    {{ "Yes – overdue books exist" if any_od else "No overdue books" }}
+  </span>
+</div>
+
+<div class="card">
+  <div class="section-title">∀ Universal – Members where ALL borrowed books are on time</div>
+  {% for m in all_time %}<span class="tag">{{ m }}</span>{% endfor %}
+  {% if not all_time %}<span class="badge badge-red">None</span>{% endif %}
+</div>
+
+<div class="card">
+  <div class="section-title">∃ Heavy Borrowers (borrowed more than 1 book)</div>
+  {% for m in heavy %}<span class="tag">{{ m }}</span>{% endfor %}
+</div>
+{% endblock %}

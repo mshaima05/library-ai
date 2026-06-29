@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Experiment 3 – Unification & Visualization</h2>
+<p class="subtitle">Prolog unifies the variable BookID with all books matching a selected genre.</p>
+
+<div class="card">
+  <div class="section-title">Select a genre to unify</div>
+  <select id="genre">
+    <option value="computer_science">Computer Science</option>
+    <option value="mathematics">Mathematics</option>
+    <option value="science">Science</option>
+    <option value="arts">Arts</option>
+    <option value="history">History</option>
+  </select>
+  <button onclick="unify()">Unify</button>
+</div>
+
+<div class="card" id="result-card" style="display:none">
+  <div class="section-title">Unification Steps</div>
+  <div id="steps"></div>
+  <div class="section-title" style="margin-top:16px">Books in Genre (Bar Chart)</div>
+  <canvas id="chart" height="80"></canvas>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+let chartInst = null;
+function unify() {
+  const genre = document.getElementById("genre").value;
+  fetch("/exp3/unify", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({genre})
+  })
+  .then(r => r.json())
+  .then(data => {
+    document.getElementById("result-card").style.display = "block";
+    document.getElementById("steps").innerHTML = data.length
+      ? data.map(s => `<div class="result-box" style="margin-bottom:6px">${s.unification}</div>`).join("")
+      : "<div class='result-box'>No books found for this genre.</div>";
+
+    if (chartInst) chartInst.destroy();
+    chartInst = new Chart(document.getElementById("chart"), {
+      type: "bar",
+      data: {
+        labels: data.map(s => s.title),
+        datasets: [{ label: "Books", data: data.map(() => 1),
+          backgroundColor: "#388e3c88", borderColor: "#1b5e20", borderWidth: 1 }]
+      },
+      options: {
+        scales: { y: { ticks: { stepSize: 1 }, max: 2 } },
+        plugins: { legend: { display: false } }
+      }
+    });
+  });
+}
+</script>
+{% endblock %}

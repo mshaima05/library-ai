@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Experiment 7 – Dynamic Predicates</h2>
+<p class="subtitle">Issue books, return books, and add members at runtime using assert/retract.</p>
+
+<div class="card">
+  <div class="section-title">Dynamic Rules (library.pl)</div>
+  <div class="result-box">:- dynamic borrowed/3.
+:- dynamic member/1.
+
+issue_book(Member, BookID, Days) :- assert(borrowed(Member, BookID, Days)).
+return_book(Member, BookID)      :- retract(borrowed(Member, BookID, _)),
+                                    assert(available(BookID)).
+add_member(Name)                 :- assert(member(Name)).</div>
+</div>
+
+<div class="card">
+  <div class="section-title">Current Members</div>
+  <div id="member-list">
+    {% for m in members %}<span class="tag">{{ m }}</span>{% endfor %}
+  </div>
+</div>
+
+<div class="card">
+  <div class="section-title">Add New Member</div>
+  <input type="text" id="new-member" placeholder="e.g. frank">
+  <button onclick="addMember()">Add Member</button>
+  <div class="result-box" id="add-result" style="display:none"></div>
+</div>
+
+<div class="card">
+  <div class="section-title">Issue a Book</div>
+  <input type="text"   id="i-member" placeholder="Member name">
+  <input type="text"   id="i-book"   placeholder="Book ID (e.g. b002)">
+  <input type="number" id="i-days"   placeholder="Days" min="1">
+  <button onclick="issueBook()">Issue Book</button>
+  <div class="result-box" id="issue-result" style="display:none"></div>
+</div>
+
+<div class="card">
+  <div class="section-title">Return a Book</div>
+  <input type="text" id="r-member" placeholder="Member name">
+  <input type="text" id="r-book"   placeholder="Book ID (e.g. b001)">
+  <button onclick="returnBook()">Return Book</button>
+  <div class="result-box" id="return-result" style="display:none"></div>
+</div>
+
+<script>
+function addMember() {
+  const name = document.getElementById("new-member").value;
+  fetch("/exp7/add_member", { method:"POST",
+    headers:{"Content-Type":"application/json"}, body:JSON.stringify({name}) })
+  .then(r => r.json()).then(d => {
+    show("add-result", d.message); refreshMembers();
+  });
+}
+function issueBook() {
+  const member = document.getElementById("i-member").value;
+  const book   = document.getElementById("i-book").value;
+  const days   = document.getElementById("i-days").value;
+  fetch("/exp7/issue_book", { method:"POST",
+    headers:{"Content-Type":"application/json"}, body:JSON.stringify({member,book,days}) })
+  .then(r => r.json()).then(d => show("issue-result", d.message));
+}
+function returnBook() {
+  const member = document.getElementById("r-member").value;
+  const book   = document.getElementById("r-book").value;
+  fetch("/exp7/return_book", { method:"POST",
+    headers:{"Content-Type":"application/json"}, body:JSON.stringify({member,book}) })
+  .then(r => r.json()).then(d => show("return-result", d.message));
+}
+function show(id, msg) {
+  const el = document.getElementById(id);
+  el.style.display = "block"; el.textContent = msg;
+}
+function refreshMembers() {
+  fetch("/exp7/members").then(r => r.json()).then(list => {
+    document.getElementById("member-list").innerHTML =
+      list.map(m => `<span class="tag">${m}</span>`).join("");
+  });
+}
+</script>
+{% endblock %}

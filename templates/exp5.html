@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Experiment 5 – List Operations & Cut</h2>
+<p class="subtitle">Cut (!) ensures only the first matching borrow status or fine category fires — no redundant backtracking.</p>
+
+<div class="card">
+  <div class="section-title">Cut Rule (library.pl)</div>
+  <div class="result-box">borrow_status(M, B, overdue)     :- overdue(M, B), !.
+borrow_status(M, B, on_time)     :- borrowed(M, B, _), !.
+borrow_status(_, _, not_borrowed).
+
+fine_category(M, B, 'Heavy Fine')    :- fine(M, B, F), F > 20, !.
+fine_category(M, B, 'Moderate Fine') :- fine(M, B, F), F > 0,  !.
+fine_category(M, B, 'No Fine')       :- borrowed(M, B, _).</div>
+</div>
+
+<div class="card">
+  <div class="section-title">Fine Categories for All Borrowed Books</div>
+  <table>
+    <tr><th>Member</th><th>Book</th><th>Fine Category</th></tr>
+    {% for r in cats %}
+    <tr>
+      <td>{{ r.M }}</td><td>{{ r.B }}</td>
+      <td>
+        {% if r.Cat == 'Heavy Fine' %}<span class="badge badge-red">Heavy Fine</span>
+        {% elif r.Cat == 'Moderate Fine' %}<span class="badge badge-orange">Moderate Fine</span>
+        {% else %}<span class="badge badge-green">No Fine</span>{% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+
+<div class="card">
+  <div class="section-title">Query Status for a Member & Book</div>
+  <input type="text" id="member" placeholder="e.g. alice">
+  <input type="text" id="book"   placeholder="e.g. b001">
+  <button onclick="getStatus()">Check</button>
+  <div class="result-box" id="result" style="display:none"></div>
+</div>
+
+<script>
+function getStatus() {
+  const member = document.getElementById("member").value;
+  const book   = document.getElementById("book").value;
+  fetch("/exp5/status", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({member, book})
+  })
+  .then(r => r.json())
+  .then(d => {
+    const box = document.getElementById("result");
+    box.style.display = "block";
+    box.textContent = `Status: ${d.status}\nFine Category: ${d.category}`;
+  });
+}
+</script>
+{% endblock %}

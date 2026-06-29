@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>AI Lab Assignment – Library Management Domain</h2>
+<p class="subtitle">Prolog + Python + Flask | All 7 Experiments</p>
+<div class="card">
+  <p style="font-size:14px; margin-bottom:16px;">
+    A <b>Library Management Advisory System</b> using Prolog for knowledge representation.
+    Manages members, books, borrowing records, overdue detection, and fine calculation
+    across all 7 AI lab concepts.
+  </p>
+  <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:12px;">
+    {% for num, link, title, desc in [
+      ("1","/exp1","Facts, Rules & Queries",    "Books, members, borrow records, fines"),
+      ("2","/exp2","Quantifiers",               "Universal & existential over borrowers"),
+      ("3","/exp3","Unification",               "Match books by genre"),
+      ("4","/exp4","Recursion & Backtracking",  "Book category chains"),
+      ("5","/exp5","List Ops + Cut",            "Borrow status & fine categories"),
+      ("6","/exp6","Negation & Arithmetic",     "Overdue analysis & total fines"),
+      ("7","/exp7","Dynamic Predicates",        "Issue & return books live"),
+    ] %}
+    <a href="{{ link }}" style="text-decoration:none;">
+      <div style="background:#e8f5e9; border-radius:8px; padding:14px; border-left:4px solid #2e7d32;">
+        <div style="font-size:11px; color:#66bb6a; font-weight:bold;">Experiment {{ num }}</div>
+        <div style="font-weight:bold; color:#1b5e20; margin:4px 0;">{{ title }}</div>
+        <div style="font-size:12px; color:#555;">{{ desc }}</div>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

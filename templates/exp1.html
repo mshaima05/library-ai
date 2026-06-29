@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Experiment 1 – Facts, Rules & Queries</h2>
+<p class="subtitle">Knowledge base of library members, books, borrowing records and fine rules.</p>
+
+<div class="card">
+  <div class="section-title">Members</div>
+  {% for m in members %}<span class="tag">{{ m }}</span>{% endfor %}
+</div>
+
+<div class="card">
+  <div class="section-title">Books in Library</div>
+  <table>
+    <tr><th>Book ID</th><th>Title</th><th>Author</th><th>Genre</th></tr>
+    {% for b in books %}
+    <tr><td>{{ b.ID }}</td><td>{{ b.Title }}</td><td>{{ b.Author }}</td><td>{{ b.Genre }}</td></tr>
+    {% endfor %}
+  </table>
+</div>
+
+<div class="card">
+  <div class="section-title">Borrowed Books & Fines</div>
+  <table>
+    <tr><th>Member</th><th>Book ID</th><th>Days Borrowed</th><th>Fine (Rs.)</th></tr>
+    {% for r in borrowed %}
+      {% set fine_match = fines | selectattr("M", "equalto", r.M) | selectattr("B", "equalto", r.B) | list %}
+      <tr>
+        <td>{{ r.M }}</td>
+        <td>{{ r.B }}</td>
+        <td>{{ r.Days }}</td>
+        <td>
+          {% if fine_match %}
+            <span class="badge badge-red">Rs. {{ fine_match[0].F }}</span>
+          {% else %}
+            <span class="badge badge-green">No Fine</span>
+          {% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+  </table>
+</div>
+
+<div class="card">
+  <div class="section-title">Query: Get borrow details for a member</div>
+  <input type="text" id="mname" placeholder="e.g. alice">
+  <button onclick="queryMember()">Query</button>
+  <div class="result-box" id="result" style="display:none"></div>
+</div>
+
+<script>
+function queryMember() {
+  const name = document.getElementById("mname").value;
+  fetch("/exp1/query", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({member: name})
+  })
+  .then(r => r.json())
+  .then(data => {
+    const box = document.getElementById("result");
+    box.style.display = "block";
+    if (!data.length) { box.textContent = "No records found."; return; }
+    box.textContent = data.map(r =>
+      `Book: ${r.title} (${r.book_id})   Days: ${r.days}   Fine: Rs.${r.fine}`
+    ).join("\n");
+  });
+}
+</script>
+{% endblock %}

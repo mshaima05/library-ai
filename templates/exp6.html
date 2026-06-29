@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Experiment 6 – Negation & Arithmetic</h2>
+<p class="subtitle">Using \+ (negation as failure) and arithmetic for fine totals and borrowing stats.</p>
+
+<div class="card">
+  <div class="section-title">Negation: Members with NO overdue books</div>
+  {% for m in no_od %}<span class="tag">{{ m }}</span>{% endfor %}
+  <div class="result-box" style="margin-top:10px">no_overdue_member(M) :- member(M), \+ overdue(M, _).</div>
+</div>
+
+<div class="card">
+  <div class="section-title">Negation: Members who have NOT borrowed any CS book</div>
+  {% for m in not_cs %}<span class="tag">{{ m }}</span>{% endfor %}
+  <div class="result-box" style="margin-top:10px">not_borrowed_cs(M) :- member(M), \+ reads_cs(M).</div>
+</div>
+
+<div class="card">
+  <div class="section-title">Arithmetic: Total Fine & Books Borrowed per Member</div>
+  <table>
+    <tr><th>Member</th><th>Books Borrowed</th><th>Total Fine (Rs.)</th><th>Status</th></tr>
+    {% for r in totals %}
+    <tr>
+      <td>{{ r.member }}</td>
+      <td>{{ r.books }}</td>
+      <td>Rs. {{ r.total_fine }}</td>
+      <td>
+        {% if r.total_fine == 0 %}<span class="badge badge-green">Clear</span>
+        {% elif r.total_fine <= 20 %}<span class="badge badge-orange">Moderate</span>
+        {% else %}<span class="badge badge-red">Heavy Fine</span>{% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

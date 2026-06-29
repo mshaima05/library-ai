@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Lab – Library Management</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, sans-serif; background: #f1f8e9; color: #222; }
+    nav {
+      background: #1b5e20; color: white; padding: 12px 24px;
+      display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    }
+    nav .brand { font-weight: bold; font-size: 16px; margin-right: 12px; }
+    nav a { color: #a5d6a7; text-decoration: none; font-size: 12.5px; }
+    nav a:hover { color: white; }
+    .container { max-width: 960px; margin: 28px auto; padding: 0 20px; }
+    h2 { color: #1b5e20; margin-bottom: 4px; }
+    .subtitle { color: #555; font-size: 13px; margin-bottom: 18px; }
+    .card { background: white; border-radius: 8px; padding: 20px;
+            margin-bottom: 18px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+    .section-title { font-weight: bold; color: #2e7d32; font-size: 13.5px; margin: 12px 0 6px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th { background: #2e7d32; color: white; padding: 8px 12px; text-align: left; }
+    td { padding: 7px 12px; border-bottom: 1px solid #f0f0f0; }
+    tr:hover td { background: #f9fbe7; }
+    .badge { display:inline-block; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:bold; }
+    .badge-green  { background:#e8f5e9; color:#2e7d32; }
+    .badge-red    { background:#ffebee; color:#c62828; }
+    .badge-orange { background:#fff3e0; color:#e65100; }
+    .badge-blue   { background:#e3f2fd; color:#1565c0; }
+    .tag { display:inline-block; background:#e8f5e9; color:#1b5e20;
+           padding:3px 10px; border-radius:12px; font-size:12px; margin:2px; }
+    input, select { padding:8px 12px; border:1px solid #ccc; border-radius:4px;
+                    font-size:13px; margin-right:8px; margin-bottom:6px; }
+    button { padding:8px 18px; background:#2e7d32; color:white;
+             border:none; border-radius:4px; cursor:pointer; font-size:13px; }
+    button:hover { background:#388e3c; }
+    .result-box { background:#f9fbe7; border-left:3px solid #2e7d32; padding:10px 14px;
+                  margin-top:10px; font-family:monospace; font-size:13px;
+                  border-radius:0 4px 4px 0; white-space:pre-wrap; }
+  </style>
+</head>
+<body>
+<nav>
+  <span class="brand">📚 AI Lab – Library</span>
+  <a href="/">Home</a>
+  <a href="/exp1">Exp 1: Facts & Rules</a>
+  <a href="/exp2">Exp 2: Quantifiers</a>
+  <a href="/exp3">Exp 3: Unification</a>
+  <a href="/exp4">Exp 4: Recursion</a>
+  <a href="/exp5">Exp 5: List + Cut</a>
+  <a href="/exp6">Exp 6: Negation & Arithmetic</a>
+  <a href="/exp7">Exp 7: Dynamic</a>
+</nav>
+<div class="container">
+  {% block content %}{% endblock %}
+</div>
+</body>
+</html>
